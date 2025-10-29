@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title> Responsive Web Page </title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="wrapper">
+        <div class="page">
+        <div class="navbar">
+            <div class="logo">
+                <h4>Logo</h4>
+            </div>
+            <nav class="nav-links">
+        <ul class="menu-utama">
+            <li class="menu-item"><a href="#">Home</a></li>
+            <li class="menu-item has-sub-menu"><a href="#">Data</a>
+                <ul class="submenu">
+                    <li><a href="#">Menu</a></li>
+                    <li><a href="#">Best Saller</a></li>
+                    <li><a href="#">Diskon</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+            </div>
+             <div class="site" role="document" aria-labelledby="pageTitle"></div>
+            <div class="header"></div>
+            <div class="main"></div>
+            <div class="sidebar"></div>
+            <div class="footer"></div>
+            
+
+      <!-- Header -->
+      <header class="site-header" role="banner">
+        <h1 id="pageTitle">Ayo Cari Makanan Terpopuler </h1>
+        <p>Berdasarkan dari pendapat para ahli berikut merupakan pengertian makanan antara lain. Makanan sehat ialah jenis makanan di dalam arti yang sesungguhnyajuga mampu menikmati makanan itu. Makanan yang sehat ini harus dapat terdiri dari berbagai makanan utama dan juga sekunder.</p>
+      </header>
+
+      <!-- Main content (cards) -->
+      <main class="site-main" role="main" aria-label="Konten utama">
+        
+        <!-- Card 1 -->
+        <article class="card" aria-labelledby="c1title">
+          <div class="thumb" role="img">
+            <img src="mie.jpg" class="card-image">
+          </div>
+          <h3 id="c1title">Mie ayam</h3>
+          <p> Mie ayam adalah hidangan khas Indonesia yang terbuat dari mie gandum, potongan daging ayam, dan kuah kaldu, yang sangat populer di kalangan masyarakat. </p>
+        </article>
+
+    </script>
+        <!-- Card 2 -->
+        <article class="card" aria-labelledby="c2title">
+          <div class="thumb" role="img">
+            <img src="ayam.jpg" class="card-image">
+          </div>
+          <h3 id="c2title">Ayam Geprek</h3>
+          <p> Ayam geprek adalah makanan ayam goreng tepung khas Indonesia yang diulek atau dilumatkan bersama sambal bajak </p>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card" aria-labelledby="c3title">
+          <div class="thumb" role="img">
+            <img src="matcha.jpg" class="card-image">
+          </div>
+          <h3 id="c3title">Matcha</h3>
+          <p> Matcha adalah salah satu jenis teh hijau yang telah menjadi sangat populer di seluruh dunia karena khasiatnya yang luar biasa bagi kesehatan dan rasa yang khas</p>
+        </article>
+        <div class="contact-section">
+<form id="formData">
+        <h3>Contact Us</h3>
+        <label>Nama: </label>
+        <input type="text" id="nama"><br><br>
+
+        <label>Email: </label>
+        <input type="text" id="email"><br><br>
+
+         <label>Message: </label><br><br>
+        <textarea name="message" id="message"></textarea> <br><br>
+
+        <button type="kirim">Kirim</button>
+    </form>
+
+    <div id="pesan" class="pesan"></div>
+    
+<script>
+  const menuItem = document.querySelector('.has-sub-menu');
+  menuItem.addEventListener('click', () => {
+    menuItem.classList.toggle('show');
+  });
+
+const form = document.getElementById("formData");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+            
+            const nama = document.getElementById("nama").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const message = document.getElementById("message").value.trim();
+            const pesan = document.getElementById("pesan");
+
+            if (nama === "" || email === "" || message === "") {
+                alert("Kolom Harus Diisi");
+                pesan.className = "pesan error";
+            } else {
+                alert ("Terima kasih sudah menginput!");
+                pesan.className = "pesan sukses";
+            }
+        });
+        </script>
+      </main>
+      <!-- Sidebar -->
+      <aside class="site-sidebar" role="complementary" aria-label="Sidebar">
+        <h2>Keju</h2>
+        <p> Keju adalah jenis produk susu yang diproduksi dalam berbagai rasa, tekstur, dan bentuk dengan cara menggumpalkan protein susu kasein. </p>
+      </aside>
+
+   <!-- Footer -->
+      <footer class="site-footer" role="contentinfo">
+        <div>© 2024 Example -  All rights reserved.</div>
+      </footer>
+        </div>
+        </div>
+    </div>
+    
+</body>
+</html>

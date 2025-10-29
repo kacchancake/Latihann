@@ -1,0 +1,222 @@
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%; margin: 0; font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color: #222; background-image: url(foto8.jpg); line-height: 1.53;
+}
+
+
+.wrapper{
+    display: grid;
+    place-items: center;
+    padding: 2rem 1rem;
+}
+
+.page{
+    
+    width: (95%, var(--content-max)); 
+    font-size: 1.2rem;
+    background: linear-gradient(180deg, rgba(250,250,252,0.95), rgba(250,250,252,0.95));
+    padding: 1.5rem;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(13,15,20,0.06);
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas: 
+    "navbar navbar"
+    "header header"
+    "main sidebar"
+    "footer footer";
+    gap: var(--gap);
+}
+
+
+.navbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    grid-area: navbar;
+    background-color: #7c592a98;
+    color: white;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.2rem;
+}
+
+
+.nav-links ul.menu-utama {
+    list-style: none;
+    margin-right: 100px;
+    margin-left: 0;
+    display: flex;
+    gap: 20px;
+}
+
+.nav-links ul.menu-utama li{
+    position: relative;
+}
+
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  transition: opacity 0.3s;
+}
+
+.nav-links a:hover {
+  opacity: 0.8;
+}
+
+.submenu {
+display: none;
+list-style: none;
+padding: 0;
+top: 35px;
+position:absolute;
+z-index: 99;
+background-color: white;
+color: black;
+padding: 5px 10px;
+border-radius: 5px;
+width: 150px;
+}
+
+.submenu a{
+    display: block;
+    color:black;
+    padding: 5px;
+    border-radius: 3px;
+}
+
+.submenu a:hover {
+    background-color: blue;
+    color: white;
+}
+
+.menu-item.show .submenu {
+display: block;
+animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; transform: translateY(-10px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+
+header.site-header {
+    grid-area: header;
+    background-color: #f2f4f8; 
+    text-align: center;
+    padding: 0.25rem 1rem;
+}
+header.site-header h1 {
+    margin-top: 30px;
+    text-align: center;
+    
+    font-size: clamp(1.6rem, 2.4vw, 2.6rem);
+    letter-spacing: -0.02em;
+}
+header.site-header p {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+}  
+
+
+main.site-main {
+    grid-area: main;
+    padding: 0.25rem 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+}
+
+
+.card {
+    margin-top: 25px;
+    background: linear-gradient(180deg, rgba(250,250,252,0.95), rgba(250,250,252,0.95));
+    box-shadow: inset 0 -20px 40px rgba(0,0,0,0.02);
+    padding: 2rem;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    min-height: 200px;
+    transition: transfrom 0.5s;
+}
+.card .thumb {
+    width: 100%;
+    aspect-ratio: 15/9;
+    overflow: hidden;
+    border-radius: 5px;
+    flex-shrink: 0;
+    box-shadow: inset 0 -20px 40px rgba(0,0,0,0.02);
+}
+
+.card .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+
+.card h3 { margin: 0; font-size: 1.05rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+
+.contact-section input,
+.contact-section textarea {
+    display: inline-block;
+  margin-bottom: 7px;
+  padding: 8px;
+  border-radius: 3px;
+  border: 1px solid #ccc;
+}
+
+.contact-section button {
+  background-color: #6695c7;
+  color: white;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 3px;
+  margin-bottom: 3px;
+}
+
+
+/* Sidebar */
+aside.site-sidebar {
+    margin-top: 28px;
+    grid-area: sidebar;
+    background: linear-gradient(180deg, rgba(250,250,252,0.95), rgba(250,250,252,0.95));
+    border-radius: 1px;
+    padding: 1rem;
+    box-shadow: inset 0 -20px 40px rgba(0,0,0,0.02);
+    height: fit-content;
+    
+}
+aside.site-sidebar h2 { margin-top: 0; font-size: 1.1rem; }
+aside.site-sidebar p { color: var(--muted);margin-bottom: 0.10rem; font-size: 1.1rem;}
+
+footer.site-footer {
+    grid-area: footer;
+    place-items: center;
+    padding-top: 0.11rem;
+    border-top: 5px solid #e9eef5;
+    color: var(--muted);
+    font-size: 0.98rem;
+}
+
+.row { display:flex; gap: .75rem; align-items:center; flex-wrap:wrap; }
+.btn {
+    display:inline-block;
+    background:var(--accent);
+    color:white;
+    padding: .45rem .7rem;
+    border-radius: 8px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:0.9rem;
+    box-shadow: 0 6px 18px rgba(11,110,253,0.12);
+}
+
